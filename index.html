@@ -496,18 +496,6 @@ async function analyzeResume() {
     return;
   }
 
-  if (GEMINI_API_KEY === "YOUR_API_KEY_HERE") {
-    resultsDiv.innerHTML = `
-      <div class="error-box">
-        <span style="font-size: 20px;">🔑</span>
-        <div>
-          <strong>API Key Missing</strong><br>
-          <span style="font-size: 13px;">Open this file in VS Code and replace <code>YOUR_API_KEY_HERE</code> with your Gemini API key. Get a free key from <a href="https://aistudio.google.com" target="_blank">aistudio.google.com</a></span>
-        </div>
-      </div>`;
-    return;
-  }
-
   // Show loading
   analyzeBtn.disabled = true;
   analyzeBtn.innerHTML = '<span class="spinner" style="width: 20px; height: 20px; border-width: 2px;"></span> AI is analyzing...';
@@ -619,10 +607,13 @@ function displayResults(analysis) {
   `;
 
   // Scroll to results
-  resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
+
+const analysis = JSON.parse(aiResponse);
+displayResults(analysis);
+
   } catch (error) {
-    console.error("Analysis error:", error);
 
     resultsDiv.innerHTML = `
       <div class="error-box">
@@ -633,6 +624,8 @@ function displayResults(analysis) {
     analyzeBtn.innerHTML = '<span>🚀</span> Analyze Resume';
   }
 }
+
+
 </script>
 
 </body>
